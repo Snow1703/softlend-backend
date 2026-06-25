@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SoftLend — Credit & Loan Dashboard</title>
+  <meta name="description" content="SoftLend FinTech Dashboard — Manage customers, credit profiles, loan offers and EMI calculations."/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=3"/>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">SL</div>
+      <span class="logo-text">SoftLend</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <span class="nav-icon">⬛</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="customers" id="nav-customers">
+        <span class="nav-icon">👤</span> Customers
+      </a>
+      <a href="#" class="nav-item" data-page="credit" id="nav-credit">
+        <span class="nav-icon">📊</span> Credit Profiles
+      </a>
+      <a href="#" class="nav-item" data-page="loans" id="nav-loans">
+        <span class="nav-icon">💰</span> Loan Offers
+      </a>
+      <a href="#" class="nav-item" data-page="emi" id="nav-emi">
+        <span class="nav-icon">🧮</span> EMI Calculator
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">A</div>
+        <div>
+          <div class="user-name">Admin</div>
+          <div class="user-role">Super Admin</div>
+        </div>
+        <button id="logout-btn" class="logout-btn" title="Logout">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="connection-status" id="conn-status">
+          <span class="status-dot"></span> Connected
+        </div>
+        <button class="topbar-btn" id="refresh-btn" title="Refresh">↻</button>
+      </div>
+    </header>
+
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="login-overlay">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="logo-icon large">SL</div>
+        </div>
+        <h2 class="login-title">Welcome to SoftLend</h2>
+        <p class="login-subtitle">Sign in to your dashboard</p>
+        <div id="login-error" class="login-error hidden"></div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="login-email" class="form-input" value="admin@softlend.com" placeholder="admin@softlend.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-input" value="Admin@123" placeholder="••••••••"/>
+        </div>
+        <button class="btn btn-primary btn-full" id="login-btn">Sign In</button>
+      </div>
+    </div>
+
+    <!-- Pages -->
+    <div class="pages-container" id="pages-container" style="display:none;">
+
+      <!-- Dashboard Page -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card" id="stat-customers">
+            <div class="stat-icon blue">👤</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-customers-val">—</div>
+              <div class="stat-label">Total Customers</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-offers">
+            <div class="stat-icon green">💰</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-offers-val">—</div>
+              <div class="stat-label">Loan Offers</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">📊</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-gaps-val">—</div>
+              <div class="stat-label">Credit Gaps</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">⚡</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-active-val">—</div>
+              <div class="stat-label">Active Offers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Customers</h3>
+              <button class="btn btn-sm btn-ghost" data-page="customers">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="dash-customers-table">
+                <thead><tr><th>Name</th><th>Mobile</th><th>Score</th><th>Status</th></tr></thead>
+                <tbody id="dash-customers-body"><tr><td colspan="4" class="loading-cell">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Loan Offers</h3>
+              <button class="btn btn-sm btn-ghost" data-page="loans">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="dash-offers-table">
+                <thead><tr><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="dash-offers-body"><tr><td colspan="3" class="loading-cell">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customers Page -->
+      <div class="page" id="page-customers">
+        <div class="page-actions">
+          <input type="text" id="customer-search" class="form-input search-input" placeholder="Search customers..."/>
+          <button class="btn btn-primary" id="add-customer-btn">+ Add Customer</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>PAN</th><th>CIBIL Score</th><th>Actions</th></tr></thead>
+              <tbody id="customers-body"><tr><td colspan="6" class="loading-cell">Loading...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="customers-pagination"></div>
+        </div>
+      </div>
+
+      <!-- Credit Profiles Page -->
+      <div class="page" id="page-credit">
+        <div class="page-actions">
+          <select id="credit-customer-select" class="form-input" style="max-width:280px;">
+            <option value="">— Select a customer —</option>
+          </select>
+          <button class="btn btn-primary" id="load-profile-btn">Load Profile</button>
+        </div>
+        <div id="credit-profile-content">
+          <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <p>Select a customer to view their credit profile</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loan Offers Page -->
+      <div class="page" id="page-loans">
+        <div class="page-actions">
+          <select id="offer-customer-select" class="form-input" style="max-width:280px;">
+            <option value="">— Select a customer —</option>
+          </select>
+          <button class="btn btn-primary" id="load-offers-btn">Load Offers</button>
+          <button class="btn btn-secondary" id="create-offer-btn">+ New Offer</button>
+        </div>
+        <div id="loans-content">
+          <div class="empty-state">
+            <div class="empty-icon">💰</div>
+            <p>Select a customer to view their loan offers</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMI Calculator Page -->
+      <div class="page" id="page-emi">
+        <div class="emi-layout">
+          <div class="card emi-card">
+            <h3 class="card-title" style="margin-bottom:1.5rem;">EMI Calculator</h3>
+            <div class="form-group">
+              <label class="form-label">Principal Amount (₹)</label>
+              <input type="number" id="emi-principal" class="form-input" placeholder="e.g. 500000" value="500000"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Annual Interest Rate (%)</label>
+              <input type="number" id="emi-rate" class="form-input" placeholder="e.g. 10.5" value="10.5" step="0.1"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tenure (Months)</label>
+              <input type="number" id="emi-tenure" class="form-input" placeholder="e.g. 24" value="24"/>
+            </div>
+            <button class="btn btn-primary btn-full" id="calc-emi-btn">Calculate EMI</button>
+          </div>
+          <div class="card emi-result-card" id="emi-result-card">
+            <h3 class="card-title" style="margin-bottom:1.5rem;">Result</h3>
+            <div id="emi-result-content">
+              <div class="empty-state" style="padding:2rem 0;">
+                <div class="empty-icon">🧮</div>
+                <p>Enter values and click Calculate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pages-container -->
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Modal</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
